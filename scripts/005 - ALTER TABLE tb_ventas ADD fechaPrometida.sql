@@ -1,0 +1,1 @@
+ALTER TABLE `tb_ventas` ADD `fechaPrometida` DATE NULL AFTER `swc_pendienteEntregar`;

@@ -1,0 +1,1 @@
+ALTER TABLE `tb_ventas` ADD `descuentoporcentaje` INT NOT NULL DEFAULT '0' AFTER `idSucursal`;

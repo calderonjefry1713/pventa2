@@ -1,0 +1,1 @@
+ALTER TABLE `tb_ventas` ADD `swc_pendienteEntregar` BOOLEAN NOT NULL DEFAULT FALSE AFTER `descuentoporcentaje`;

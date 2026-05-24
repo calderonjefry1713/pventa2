@@ -1,0 +1,1 @@
+ALTER TABLE `tb_config` ADD `textoTicket1` VARCHAR(250) NULL AFTER `idSucursal`, ADD `textoTicket2` VARCHAR(250) NULL AFTER `textoTicket1`;

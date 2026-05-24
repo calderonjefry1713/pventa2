@@ -1,0 +1,1 @@
+ALTER TABLE `tb_inventario` ADD `swc_activo` BIT(1) NOT NULL DEFAULT b'1' AFTER `idSucursal`;

@@ -1,0 +1,57 @@
+<?php
+
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+class Inventario extends CI_Controller
+{
+
+  public function __construct()
+  {
+    parent::__construct();
+    if($this->session->userdata('rol')!=1 && $this->session->userdata('rol')!=3 && $this->session->userdata('rol')!=10){
+      redirect(base_url());
+    }
+  }
+
+
+  public function index()
+  {
+    $idUser = $this->session->userdata('idUser');
+    $miSucursal = $this->consultas->getIdSucursalByUser($idUser);
+    $rol= $this->session->userdata('rol');
+    $user=$this->consultas->getUsers($idUser);
+    $data = array();
+    $dataHeader['titulo']="Inventario";
+
+    $dataSidebar = $this->helper->datosSidebar();
+    $dataSidebar['classInventario']="active";
+    $dataSidebar['classInventarioGeneral']="active";
+
+    $dataSidebar['usuario']=$user;
+
+    // -------------------
+    $tema = $this->consultas->getConfigsBySucursal($miSucursal);
+    $tema = $tema->tema;
+    // -------------------
+    if($rol == 10){
+      $inventario = $this->consultas->getInventario();
+    }
+    else{
+      $miSucursal = $this->consultas->getIdSucursalByUser($idUser);
+      $inventario = $this->consultas->getInventariobySucursal($miSucursal);
+    }
+    $data['inventario']=$inventario;
+    $data['monedaString']=$this->consultas->getMonedaString();
+    $dataSidebar['tema']="$tema";
+    $this->load->view('header',$dataHeader);
+    $this->load->view('sidebar',$dataSidebar);
+    $this->load->view('inventario/inventario',$data);
+    $this->load->view('main-footer');
+    $dataFooter=array(
+      'scripts'=> "<script src='".base_url()."js/admin.js'></script>"
+    );
+    $dataFooter['scripts'].="<script src='".base_url()."js/tema.js'></script>";
+    $this->load->view('footer',$dataFooter);
+  }
+}
+?>
